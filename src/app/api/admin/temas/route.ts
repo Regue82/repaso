@@ -9,12 +9,12 @@ function isAdmin(request: NextRequest) {
 export async function POST(request: NextRequest) {
   if (!isAdmin(request)) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-  const { nombre, descripcion, asignatura_id, cursoIds } = await request.json()
+  const { nombre, descripcion, asignatura_id, tipo = 'flashcard', cursoIds } = await request.json()
   const supabase = createServerClient()
 
   const { data: tema, error } = await supabase
     .from('temas')
-    .insert({ nombre, descripcion: descripcion || null, asignatura_id, orden: 0 })
+    .insert({ nombre, descripcion: descripcion || null, asignatura_id, tipo, orden: 0 })
     .select()
     .single()
 

@@ -16,7 +16,6 @@ async function getCurso(cursoId: string) {
 
 async function getAsignaturas(cursoId: string) {
   const supabase = createServerClient()
-  // Obtener asignaturas que tengan temas asociados a este curso
   const { data: cursoTemas } = await supabase
     .from('curso_tema')
     .select('tema_id')
@@ -58,37 +57,50 @@ export default async function CursoPage({
   if (!curso) notFound()
 
   return (
-    <main className="min-h-screen px-4 py-10">
-      <div className="max-w-2xl mx-auto">
+    <main className="min-h-screen px-5 py-10">
+      <div className="max-w-lg mx-auto">
+
+        {/* Back + title */}
         <div className="flex items-center gap-3 mb-8">
           <Link
             href="/"
-            className="text-slate-400 hover:text-slate-600 text-2xl leading-none"
+            className="flex items-center justify-center w-11 h-11 rounded-2xl bg-white card-shadow text-xl font-bold text-muted hover:text-ink transition-colors"
           >
             ←
           </Link>
-          <h1 className="text-3xl font-bold text-slate-800">{curso.nombre}</h1>
+          <div>
+            <p className="text-xs font-bold text-muted uppercase tracking-widest">Curso</p>
+            <h1 className="text-2xl font-extrabold text-ink leading-tight">{curso.nombre}</h1>
+          </div>
         </div>
 
-        <p className="text-slate-500 mb-6 text-lg">Elige una asignatura:</p>
+        <p className="text-base font-semibold text-muted mb-5">Elige una asignatura 👇</p>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="flex flex-col gap-4">
           {asignaturas.map((asignatura) => (
             <Link
               key={asignatura.id}
               href={`/curso/${cursoId}/asignatura/${asignatura.id}`}
-              className="flex items-center gap-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 hover:shadow-md hover:border-opacity-60 hover:-translate-y-0.5 transition-all active:scale-95"
-              style={{ borderLeftColor: asignatura.color, borderLeftWidth: '4px' }}
+              className="group flex items-center gap-5 bg-white rounded-3xl card-shadow p-5 hover:-translate-y-0.5 hover:card-shadow-lg transition-all duration-200 active:scale-95"
+              style={{ borderLeft: `5px solid ${asignatura.color}` }}
             >
-              <span className="text-4xl">{asignatura.icono}</span>
-              <span className="text-xl font-semibold text-slate-700">{asignatura.nombre}</span>
+              <span
+                className="flex items-center justify-center w-14 h-14 rounded-2xl text-3xl flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
+                style={{ backgroundColor: `${asignatura.color}20` }}
+              >
+                {asignatura.icono}
+              </span>
+              <span className="text-xl font-extrabold text-ink flex-1">{asignatura.nombre}</span>
+              <span className="text-muted/50 text-2xl font-light group-hover:translate-x-1 transition-transform duration-200">→</span>
             </Link>
           ))}
         </div>
 
         {asignaturas.length === 0 && (
-          <div className="text-center text-slate-400 mt-10">
-            <p>No hay temas asignados a este curso todavía.</p>
+          <div className="text-center bg-white rounded-3xl card-shadow p-10 mt-4">
+            <p className="text-2xl mb-2">🌱</p>
+            <p className="font-bold text-ink">Aún no hay asignaturas</p>
+            <p className="text-muted text-sm mt-1">Añade temas desde el panel admin</p>
           </div>
         )}
       </div>

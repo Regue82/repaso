@@ -29,32 +29,57 @@ export default function AdminLogin() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-sm bg-white rounded-3xl shadow-lg p-8">
+    <main className="min-h-screen flex items-center justify-center px-5">
+
+      <div className="w-full max-w-sm">
+        {/* Logo mark */}
         <div className="text-center mb-8">
-          <div className="text-5xl mb-3">🔒</div>
-          <h1 className="text-2xl font-bold text-slate-800">Panel Admin</h1>
-          <p className="text-slate-400 text-sm mt-1">Gestión de contenido</p>
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white card-shadow text-3xl mb-4">
+            🔒
+          </div>
+          <h1 className="text-2xl font-black text-ink">Panel Admin</h1>
+          <p className="text-muted font-semibold text-sm mt-1">Acceso para padres</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Contraseña"
-            className="w-full px-4 py-3 rounded-xl border border-slate-200 text-lg focus:outline-none focus:border-indigo-400"
-            autoFocus
-          />
-          {error && <p className="text-red-500 text-sm text-center">{error}</p>}
-          <button
-            type="submit"
-            disabled={loading || !password}
-            className="w-full py-3 rounded-xl bg-indigo-600 text-white font-semibold text-lg hover:bg-indigo-700 disabled:opacity-50 transition-colors"
-          >
-            {loading ? 'Entrando...' : 'Entrar'}
-          </button>
-        </form>
+        <div className="bg-white rounded-3xl card-shadow-lg p-8">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            <div>
+              <label className="block text-xs font-black uppercase tracking-widest text-muted mb-2">
+                Contraseña
+              </label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full px-5 py-4 rounded-2xl border-2 border-slate-200 text-lg font-semibold text-ink focus:outline-none focus:border-sage transition-colors bg-slate-50"
+                autoFocus
+              />
+            </div>
+
+            {error && (
+              <div className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-rose-50 border border-rose-200">
+                <span>😕</span>
+                <p className="text-rose-600 font-bold text-sm">{error}</p>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading || !password}
+              className="w-full py-4 rounded-2xl text-white font-extrabold text-lg disabled:opacity-50 transition-all active:scale-95 hover:-translate-y-0.5 mt-1"
+              style={{ background: 'linear-gradient(135deg, #5BAD8E, #4A9A7C)' }}
+            >
+              {loading ? 'Entrando…' : 'Entrar →'}
+            </button>
+          </form>
+        </div>
+
+        <div className="text-center mt-6">
+          <a href="/" className="text-sm font-semibold text-muted/60 hover:text-muted transition-colors">
+            ← Ver la app del alumno
+          </a>
+        </div>
       </div>
     </main>
   )

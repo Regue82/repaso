@@ -25,6 +25,7 @@ create table if not exists temas (
   asignatura_id uuid not null references asignaturas(id) on delete cascade,
   nombre text not null,
   descripcion text,
+  tipo text not null default 'flashcard',
   orden int not null default 0,
   created_at timestamptz default now()
 );

@@ -25,11 +25,12 @@ begin
   -- Crear un tema por cada tabla del 1 al 10
   for t in 1..10 loop
 
-    insert into temas (asignatura_id, nombre, descripcion, orden)
+    insert into temas (asignatura_id, nombre, descripcion, tipo, orden)
     values (
       v_asig_id,
       'Tabla del ' || t,
       'Multiplicaciones del ' || t || ' del 1 al 10',
+      'multiple_choice',
       t
     )
     returning id into v_tema_id;
@@ -44,7 +45,7 @@ begin
       values (
         v_tema_id,
         t || ' × ' || i,
-        t || ' × ' || i || ' = ' || (t * i),
+        (t * i)::text,
         i
       );
     end loop;

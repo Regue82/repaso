@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { createServerClient } from '@/lib/supabase-server'
 import FlashCardSession from '@/components/FlashCardSession'
+import MultipleChoiceSession from '@/components/MultipleChoiceSession'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,13 +32,15 @@ export default async function TemaPage({
   const { tema, asignatura, tarjetas } = data
   const backHref = `/curso/${cursoId}/asignatura/${asignaturaId}`
 
-  return (
-    <FlashCardSession
-      tarjetas={tarjetas}
-      temaId={tema.id}
-      temaName={tema.nombre}
-      backHref={backHref}
-      color={asignatura.color}
-    />
-  )
+  const sessionProps = {
+    tarjetas,
+    temaId: tema.id,
+    temaName: tema.nombre,
+    backHref,
+    color: asignatura.color,
+  }
+
+  return tema.tipo === 'multiple_choice'
+    ? <MultipleChoiceSession {...sessionProps} />
+    : <FlashCardSession {...sessionProps} />
 }

@@ -14,7 +14,6 @@ async function getData(cursoId: string, asignaturaId: string) {
 
   if (!curso || !asignatura) return null
 
-  // Temas de esta asignatura que están asignados a este curso
   const { data: cursoTemas } = await supabase
     .from('curso_tema')
     .select('tema_id')
@@ -47,52 +46,74 @@ export default async function AsignaturaPage({
   const { curso, asignatura, temas } = data
 
   return (
-    <main className="min-h-screen px-4 py-10">
-      <div className="max-w-2xl mx-auto">
-        <div className="flex items-center gap-3 mb-2">
+    <main className="min-h-screen px-5 py-10">
+      <div className="max-w-lg mx-auto">
+
+        {/* Breadcrumb back */}
+        <div className="flex items-center gap-2 mb-6">
           <Link
             href={`/curso/${cursoId}`}
-            className="text-slate-400 hover:text-slate-600 text-2xl leading-none"
+            className="flex items-center justify-center w-11 h-11 rounded-2xl bg-white card-shadow text-xl font-bold text-muted hover:text-ink transition-colors"
           >
             ←
           </Link>
-          <span className="text-slate-400 text-sm">{curso.nombre}</span>
+          <span className="text-sm font-semibold text-muted">{curso.nombre}</span>
         </div>
 
-        <div className="flex items-center gap-3 mb-8">
-          <span className="text-4xl">{asignatura.icono}</span>
-          <h1 className="text-3xl font-bold text-slate-800">{asignatura.nombre}</h1>
+        {/* Subject header */}
+        <div
+          className="rounded-3xl p-6 mb-6 flex items-center gap-4"
+          style={{
+            background: `linear-gradient(135deg, ${asignatura.color}18, ${asignatura.color}30)`,
+            border: `1.5px solid ${asignatura.color}40`,
+          }}
+        >
+          <span className="text-5xl">{asignatura.icono}</span>
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest" style={{ color: asignatura.color }}>Asignatura</p>
+            <h1 className="text-2xl font-black text-ink">{asignatura.nombre}</h1>
+          </div>
         </div>
 
-        <p className="text-slate-500 mb-6 text-lg">Elige un tema:</p>
+        <p className="text-base font-semibold text-muted mb-4">Elige un tema:</p>
 
         <div className="flex flex-col gap-3">
           {temas.map((tema, index) => (
             <Link
               key={tema.id}
               href={`/curso/${cursoId}/asignatura/${asignaturaId}/tema/${tema.id}`}
-              className="flex items-center gap-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 hover:shadow-md hover:-translate-y-0.5 transition-all active:scale-95"
+              className="group flex items-center gap-4 bg-white rounded-3xl card-shadow p-5 hover:-translate-y-0.5 transition-all duration-200 active:scale-95"
             >
               <span
-                className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
-                style={{ backgroundColor: asignatura.color }}
+                className="w-10 h-10 rounded-2xl flex items-center justify-center text-white font-black text-base flex-shrink-0"
+                style={{ background: `linear-gradient(135deg, ${asignatura.color}, ${asignatura.color}CC)` }}
               >
                 {index + 1}
               </span>
-              <div>
-                <p className="text-lg font-semibold text-slate-700">{tema.nombre}</p>
+              <div className="flex-1">
+                <p className="text-base font-extrabold text-ink leading-snug">{tema.nombre}</p>
                 {tema.descripcion && (
-                  <p className="text-sm text-slate-400">{tema.descripcion}</p>
+                  <p className="text-sm font-medium text-muted mt-0.5">{tema.descripcion}</p>
                 )}
               </div>
-              <span className="ml-auto text-slate-300 text-xl">→</span>
+              {tema.tipo === 'multiple_choice' && (
+                <span
+                  className="text-xs font-bold px-2 py-1 rounded-full flex-shrink-0"
+                  style={{ backgroundColor: `${asignatura.color}18`, color: asignatura.color }}
+                >
+                  A·B·C
+                </span>
+              )}
+              <span className="text-muted/40 text-xl group-hover:translate-x-1 transition-transform duration-200">→</span>
             </Link>
           ))}
         </div>
 
         {temas.length === 0 && (
-          <div className="text-center text-slate-400 mt-10">
-            <p>No hay temas disponibles en esta asignatura para este curso.</p>
+          <div className="text-center bg-white rounded-3xl card-shadow p-10 mt-4">
+            <p className="text-2xl mb-2">📭</p>
+            <p className="font-bold text-ink">Sin temas todavía</p>
+            <p className="text-muted text-sm mt-1">Añade temas desde el panel admin</p>
           </div>
         )}
       </div>

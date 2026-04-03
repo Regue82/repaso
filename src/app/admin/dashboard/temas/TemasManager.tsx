@@ -19,6 +19,7 @@ export default function TemasManager({ temas, asignaturas, cursos, cursoTemas }:
     nombre: '',
     descripcion: '',
     asignatura_id: asignaturas[0]?.id ?? '',
+    tipo: 'flashcard' as 'flashcard' | 'multiple_choice',
     cursoIds: [] as string[],
   })
 
@@ -52,7 +53,7 @@ export default function TemasManager({ temas, asignaturas, cursos, cursoTemas }:
     })
 
     if (res.ok) {
-      setForm({ nombre: '', descripcion: '', asignatura_id: asignaturas[0]?.id ?? '', cursoIds: [] })
+      setForm({ nombre: '', descripcion: '', asignatura_id: asignaturas[0]?.id ?? '', tipo: 'flashcard', cursoIds: [] })
       setShowForm(false)
       router.refresh()
     }
@@ -113,6 +114,30 @@ export default function TemasManager({ temas, asignaturas, cursos, cursoTemas }:
           </div>
 
           <div>
+            <label className="block text-sm font-medium text-slate-600 mb-2">Tipo de ejercicio *</label>
+            <div className="flex gap-3">
+              {[
+                { value: 'flashcard', label: 'Flashcard', desc: 'Voltear tarjeta' },
+                { value: 'multiple_choice', label: 'Opción múltiple', desc: 'Elegir entre 3 opciones' },
+              ].map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => setForm((f) => ({ ...f, tipo: opt.value as 'flashcard' | 'multiple_choice' }))}
+                  className={`flex-1 py-3 px-4 rounded-xl border-2 text-sm font-medium text-left transition-colors ${
+                    form.tipo === opt.value
+                      ? 'bg-indigo-600 text-white border-indigo-600'
+                      : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-300'
+                  }`}
+                >
+                  <p className="font-semibold">{opt.label}</p>
+                  <p className={`text-xs mt-0.5 ${form.tipo === opt.value ? 'text-indigo-200' : 'text-slate-400'}`}>{opt.desc}</p>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
             <label className="block text-sm font-medium text-slate-600 mb-2">Cursos donde aparece *</label>
             <div className="flex flex-wrap gap-2">
               {cursos.map((c) => (
@@ -150,7 +175,12 @@ export default function TemasManager({ temas, asignaturas, cursos, cursoTemas }:
             <div key={tema.id} className="bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-4">
               <span className="text-2xl">{asig?.icono ?? '📚'}</span>
               <div className="flex-1">
-                <p className="font-semibold text-slate-800">{tema.nombre}</p>
+                <div className="flex items-center gap-2">
+                  <p className="font-semibold text-slate-800">{tema.nombre}</p>
+                  {tema.tipo === 'multiple_choice' && (
+                    <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">3 opciones</span>
+                  )}
+                </div>
                 <p className="text-sm text-slate-400">
                   {asig?.nombre} · {cursosNombres.join(', ') || 'Sin curso'}
                 </p>
