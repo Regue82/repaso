@@ -209,7 +209,7 @@ export default function FlashCardSession({ tarjetas, temaId, temaName, backHref,
       <div className="flex-1 flex items-center justify-center max-w-lg mx-auto w-full">
         <div className="w-full perspective">
           <div
-            className={`flip-card relative w-full cursor-pointer`}
+            className={`flip-card relative w-full cursor-pointer ${flipped ? 'flipped' : ''}`}
             style={{ minHeight: '320px' }}
             onClick={() => setFlipped((f) => !f)}
           >

@@ -41,8 +41,8 @@ export default async function Home() {
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-white card-shadow mb-5 text-5xl float">
             📚
           </div>
-          <h1 className="text-5xl font-black text-ink mb-2 tracking-tight">¡Hola!</h1>
-          <p className="text-xl font-semibold text-muted">¿En qué curso estás hoy?</p>
+          <h1 className="text-5xl font-black text-ink mb-2 tracking-tight">¡Bienvenido!</h1>
+          <p className="text-xl font-semibold text-muted">Seleccina tu curso</p>
         </div>
 
         {/* Course grid */}
