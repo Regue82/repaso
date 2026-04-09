@@ -46,7 +46,7 @@ export interface Asignatura {
   created_at: string
 }
 
-export type TipoTema = 'flashcard' | 'multiple_choice'
+export type TipoTema = 'flashcard' | 'multiple_choice' | 'escritura'
 
 export interface Tema {
   id: string

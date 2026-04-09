@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { createServerClient } from '@/lib/supabase-server'
 import FlashCardSession from '@/components/FlashCardSession'
 import MultipleChoiceSession from '@/components/MultipleChoiceSession'
+import WritingSession from '@/components/WritingSession'
 
 export const dynamic = 'force-dynamic'
 
@@ -40,7 +41,7 @@ export default async function TemaPage({
     color: asignatura.color,
   }
 
-  return tema.tipo === 'multiple_choice'
-    ? <MultipleChoiceSession {...sessionProps} />
-    : <FlashCardSession {...sessionProps} />
+  if (tema.tipo === 'multiple_choice') return <MultipleChoiceSession {...sessionProps} />
+  if (tema.tipo === 'escritura') return <WritingSession {...sessionProps} />
+  return <FlashCardSession {...sessionProps} />
 }
